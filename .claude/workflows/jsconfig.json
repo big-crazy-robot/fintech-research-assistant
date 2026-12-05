@@ -1,0 +1,30 @@
+{
+  "//": [
+    "Scopes this folder as its own editor project so the workflow scripts are analysed",
+    "with workflow-runtime.d.ts in scope. Without it an editor falls back to inferred-project",
+    "mode — .claude is in no tsconfig — and reports every runtime-injected global as an",
+    "undefined name, about 40 false errors per script.",
+    "",
+    "This replaces a triple-slash reference at the top of each script. That worked, but it",
+    "made a comment line 1 while the Workflow tool documents that a script must BEGIN with",
+    "'export const meta'. The repo's own check:workflows gate finds meta with an unanchored",
+    "regex and so passed either way, which proved nothing about the real loader. A config",
+    "file leaves the scripts byte-identical and carries no such risk.",
+    "",
+    "checkJs stays ON deliberately. One TS1108 'return outside function' error per top-level",
+    "return survives it and is expected: the script body IS a function body at runtime, and no",
+    "declaration or ignore-comment suppresses a grammar-level error. Real checking is worth",
+    "a few known-benign flags."
+  ],
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false
+  },
+  "include": ["*.js", "workflow-runtime.d.ts"]
+}

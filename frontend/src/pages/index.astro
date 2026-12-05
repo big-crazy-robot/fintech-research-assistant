@@ -1,0 +1,74 @@
+---
+// One static page. All behaviour is in src/scripts/app.ts, which talks to the backend's /api.
+import "../styles/page.css";
+
+const examples = [
+  "Which companies does NVIDIA name as competitors, and what do their own reports say about NVIDIA?",
+  "How are AMD and TSMC connected?",
+  "Who are Intel's executive officers?",
+  "What risks does TSMC describe around export controls?",
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fintech Research Assistant</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Fintech Research Assistant</h1>
+        <p>
+          Ask questions about SEC annual reports. Answers combine a knowledge graph of companies, people and
+          products with a text search of the reports, and cite both.
+        </p>
+      </header>
+
+      <section aria-labelledby="documents-title">
+        <h2 id="documents-title">1. Documents</h2>
+        <ul id="documents" class="documents"></ul>
+        <div class="row">
+          <button id="ingest" type="button">Process documents</button>
+          <span id="status" class="status" role="status">Checking…</span>
+        </div>
+        <ul id="status-notes" class="notes"></ul>
+      </section>
+
+      <section aria-labelledby="ask-title">
+        <h2 id="ask-title">2. Ask</h2>
+        <form id="ask">
+          <textarea id="question" rows="2" maxlength="1000" required placeholder="Ask about the companies in the reports"
+          ></textarea>
+          <button id="ask-button" type="submit" disabled>Ask</button>
+        </form>
+        <div class="examples">
+          {examples.map((example) => <button type="button" class="example" data-question={example}>{example}</button>)}
+        </div>
+      </section>
+
+      <section id="result" aria-labelledby="answer-title" hidden>
+        <h2 id="answer-title">3. Answer</h2>
+        <p id="mode" class="mode"></p>
+        <div id="answer" class="answer"></div>
+        <ul id="warnings" class="notes"></ul>
+        <h3>Sources the answer cites</h3>
+        <ol id="cited" class="sources"></ol>
+        <details>
+          <summary>Other sources that were retrieved but not cited</summary>
+          <ol id="uncited" class="sources"></ol>
+        </details>
+      </section>
+
+      <section id="graph" aria-labelledby="graph-title" hidden>
+        <h2 id="graph-title">Knowledge graph</h2>
+        <p class="hint">The most mentioned entities. Select one to see what the reports state about it.</p>
+        <div id="entities" class="entities"></div>
+        <div id="entity-detail"></div>
+      </section>
+    </main>
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

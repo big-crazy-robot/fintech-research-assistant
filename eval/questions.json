@@ -1,0 +1,58 @@
+[
+  {
+    "question": "Which companies does NVIDIA name as competitors?",
+    "mode": "hybrid",
+    "entities": ["company:nvidia"],
+    "cited_docs": ["NVDA-10-K-2026"],
+    "answer_contains": ["AMD", "Intel"]
+  },
+  {
+    "question": "What do AMD's and Intel's reports say about competition from NVIDIA?",
+    "mode": "hybrid",
+    "entities": ["company:amd", "company:intel", "company:nvidia"],
+    "cited_docs": ["AMD-10-K-2025", "INTC-10-K-2025"]
+  },
+  {
+    "question": "Who manufactures AMD's chips?",
+    "mode": "hybrid",
+    "entities": ["company:amd"],
+    "facts": ["TSMC supplies AMD"],
+    "answer_contains": ["TSMC"]
+  },
+  {
+    "question": "How are NVIDIA and AMD connected through their suppliers?",
+    "mode": "hybrid",
+    "entities": ["company:nvidia", "company:amd"],
+    "facts": ["TSMC supplies NVIDIA", "TSMC supplies AMD"],
+    "answer_contains": ["TSMC"]
+  },
+  {
+    "question": "Who is NVIDIA's chief financial officer?",
+    "mode": "hybrid",
+    "entities": ["company:nvidia"],
+    "cited_docs": ["NVDA-10-K-2026"],
+    "answer_contains": ["Kress"]
+  },
+  {
+    "question": "What does TSMC say about depending on a small number of customers?",
+    "mode": "hybrid",
+    "entities": ["company:tsmc"],
+    "cited_docs": ["TSM-20-F-2025"]
+  },
+  {
+    "question": "What export control risks does NVIDIA describe for its sales to China?",
+    "mode": "hybrid",
+    "entities": ["company:nvidia"],
+    "cited_docs": ["NVDA-10-K-2026"],
+    "answer_contains": ["China"]
+  },
+  {
+    "question": "How could a shortage of skilled engineers affect a chip maker?",
+    "mode": "vector_only",
+    "entities": []
+  },
+  {
+    "question": "What was Apple's net income in 2025?",
+    "refusal": true
+  }
+]

@@ -1,0 +1,36 @@
+.env
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated data (rebuilt by the pipeline)
+data/processed/
+data/chroma/
+data/graph/
+data/cache/
+
+# Tracker export (rebuilt by management/new.py index)
+qa-artifacts/
+
+# IDE folders
+.idea/
+.vscode/
+
+# The assistant's helper executables (hooks then do nothing in a fresh clone)
+.claude/bin/
+
+# Terms the AI-log export hides; the list itself is private
+scripts/redact.local.txt
+
+# Kept local: skills written for another project
+.claude/skills/dev-ai-tests/
+.claude/skills/dev-ai-llm-engineering/
+.claude/skills/dev-ai-prompt-generation/
+# The company's brief stays local; docs/BRIEF.md summarises it
+docs/TASK.md
